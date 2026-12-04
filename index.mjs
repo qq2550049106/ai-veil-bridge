@@ -105,6 +105,7 @@ export function apply(ctx) {
     parameters: {
       event: {
         type: "object",
+        additionalProperties: true,
         description:
           'VeilEvent 对象，例如 {"event":"action.before","action":{"type":"click","target":"保存按钮"}}',
       },
@@ -114,7 +115,7 @@ export function apply(ctx) {
       },
     },
     output: {
-      schema: { type: "object" },
+      schema: { type: "object", additionalProperties: true },
       render: (_args, value) => [{ type: "text", text: value.summary }],
     },
     async execute(args) {
@@ -137,7 +138,7 @@ export function apply(ctx) {
       reason: { type: "string", description: "中止原因，会写入中止记录" },
     },
     output: {
-      schema: { type: "object" },
+      schema: { type: "object", additionalProperties: true },
       render: (_args, value) => [{ type: "text", text: value.summary }],
     },
     async execute(args) {

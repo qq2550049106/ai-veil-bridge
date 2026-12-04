@@ -90,3 +90,19 @@ node scripts/self-check.mjs      # 退出码 0 = 通过
 ```
 
 用最小 fake ctx 加载插件，验证两个工具注册成功、`veil_emit` 能写入合法 JSONL、且包里没有任何本机绝对路径。
+
+## 版本历史
+
+### 1.0.1
+
+- **修：工具 schema 缺少 `additionalProperties`，导致装上了但无法激活。**
+  DSH 要求自由形状的 `object` 必须显式声明该字段，否则插件加载时抛
+  `JsonSchemaError: unsupported JSON schema: parameters.event.additionalProperties must be explicitly true or false`，
+  表现为「插件已安装、但会话里看不到 `veil_emit` / `veil_cancel`」。
+  已为 `veil_emit` 的 `event` 参数与两处 `output.schema` 补上 `additionalProperties: true`。
+  如果你装的是 1.0.0，请升级到 1.0.1（或手动补这三个字段）。
+
+### 1.0.0
+
+- 首个版本：原生 DSH 插件，注册 `veil_emit` / `veil_cancel`，事件写入 `~/.ai-veil/events.jsonl`，
+  并每 25 秒发一次 `heartbeat` 续期，避免长时间接管因遗忘续期而静默失去提示。

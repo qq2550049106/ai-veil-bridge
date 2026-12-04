@@ -1,6 +1,6 @@
 {
   "name": "ai-veil-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI-Veil 接管提示器桥：把 DeepSeek Harness Agent 的接管动作注册为 veil_emit / veil_cancel 两个工具，转发给 AI-Veil 桌面端显示系统级横幅、边框、提示音与桌面通知",
   "type": "module",
   "main": "index.mjs",
